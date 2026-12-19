@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const FONTES = ['olx', 'mobiauto'] as const;
+export const FONTES = ['olx', 'mobiauto', 'chavesnamao', 'maringacom'] as const;
 export type Fonte = (typeof FONTES)[number];
 
 export const BuscaSchema = z.object({
@@ -8,7 +8,10 @@ export const BuscaSchema = z.object({
   nome: z.string(),
   veiculos: z.array(z.object({ marca: z.string(), modelo: z.string() })).min(1),
   estado: z.string().length(2).transform((s) => s.toLowerCase()),
+  /** Cidades buscadas uma a uma nos sites que permitem (e aceitas no filtro). Vazio = estado todo. */
   cidades: z.array(z.string()).default([]),
+  /** Cidades vizinhas também aceitas no filtro, sem busca própria (ex.: região metropolitana). */
+  regiao: z.array(z.string()).default([]),
   anoMin: z.number().int().optional(),
   anoMax: z.number().int().optional(),
   precoMin: z.number().optional(),

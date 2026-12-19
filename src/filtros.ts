@@ -1,5 +1,5 @@
 import type { Anuncio, Busca } from './types.js';
-import { normalizar } from './util.js';
+import { normalizar, slug } from './util.js';
 
 /** Verifica se o anúncio atende aos filtros da busca (os sites nem sempre filtram tudo na URL). */
 export function atendeBusca(a: Anuncio, b: Busca): boolean {
@@ -12,8 +12,8 @@ export function atendeBusca(a: Anuncio, b: Busca): boolean {
   if (b.precoMax && (!a.preco || a.preco > b.precoMax)) return false;
   if (b.kmMax && a.km !== undefined && a.km > b.kmMax) return false;
   if (b.cidades.length && a.cidade) {
-    const cidades = b.cidades.map(normalizar);
-    if (!cidades.includes(normalizar(a.cidade))) return false;
+    const aceitas = [...b.cidades, ...b.regiao].map(slug);
+    if (!aceitas.includes(slug(a.cidade))) return false;
   }
   if (b.palavras.length && !b.palavras.every((p) => titulo.includes(normalizar(p)))) return false;
   return true;

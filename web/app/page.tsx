@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Document } from 'mongodb';
-import { db, type Anuncio } from '@/lib/db';
+import { db, NOMES_FONTES, type Anuncio } from '@/lib/db';
 import { brl, haQuanto } from '@/lib/formato';
 
 export const dynamic = 'force-dynamic';
@@ -80,6 +80,8 @@ export default async function Anuncios({ searchParams }: { searchParams: Promise
             <option value="">Todos</option>
             <option value="olx">OLX</option>
             <option value="mobiauto">Mobiauto</option>
+            <option value="chavesnamao">Chaves na Mão</option>
+            <option value="maringacom">Maringa.com</option>
           </select>
         </div>
         <div className="col-span-2">
@@ -117,7 +119,7 @@ export default async function Anuncios({ searchParams }: { searchParams: Promise
                 <div className="space-y-1 p-3">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="line-clamp-2 text-sm font-semibold">{a.titulo}</h3>
-                    <span className="shrink-0 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-stone-600">{a.fonte}</span>
+                    <span className="shrink-0 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-stone-600">{NOMES_FONTES[a.fonte] ?? a.fonte}</span>
                   </div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-lg font-bold">{brl(a.preco)}</span>

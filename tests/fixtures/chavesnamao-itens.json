@@ -1,0 +1,5 @@
+[
+  {"@type":"ListItem","position":1,"item":{"@type":["Product","Car"],"name":"VOLKSWAGEN NIVUS 2024 1.0 TSI 200 COMFORTLINE 4P","image":"https://www.chavesnamao.com.br/imn/0600x0400/A/veiculos/1046351/9184338/volkswagen-nivus-em-maringa-pr-104c1e0fbeed-00.jpg","url":"https://www.chavesnamao.com.br/carro/pr-maringa/volkswagen-nivus-1.0-tsi-200-comfortline-4p-2024-automatico-azul-RS99900/id-9184338/","model":"NIVUS","color":"AZUL","brand":{"@type":"Brand","name":"VOLKSWAGEN"},"vehicleModelDate":"2024","mileageFromOdometer":{"@type":"QuantitativeValue","value":59000,"unitCode":"KMT"},"offers":{"@type":"Offer","price":"99900","priceCurrency":"BRL","seller":{"@type":"Organization","name":"MONTE CARLO MULTIMARCAS"}}}},
+  {"@type":"ListItem","position":9,"name":"CHEVROLET ONIX 2025 1.0 HATCH PREMIUM TURBO 12V 4P","url":"https://www.chavesnamao.com.br/carro/pr-sao-jorge-do-ivai/chevrolet-onix-1.0-hatch-premium-turbo-12v-4p-2025-automatico-branca-RS104900/id-9021436/"},
+  {"@type":"ListItem","position":10,"name":"sem url"}
+]

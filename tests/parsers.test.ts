@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { atendeBusca } from '../src/filtros.js';
+import { chavesnamao, parseItensChaves } from '../src/sources/chavesnamao.js';
+import { parseCardsMaringaCom, maringacom } from '../src/sources/maringacom.js';
 import { mobiauto, parsePaginaMobiauto } from '../src/sources/mobiauto.js';
 import { olx, parseCardsOlx } from '../src/sources/olx.js';
 import { BuscaSchema } from '../src/types.js';
@@ -79,4 +81,68 @@ test('filtros: modelo, ano, preço, km e cidade', () => {
   assert.equal(atendeBusca(onixSorocaba, busca), false); // cidade fora da lista
   assert.equal(atendeBusca({ ...onix2023, preco: 80000 }, busca), false);
   assert.equal(atendeBusca({ ...onix2023, titulo: 'Fiat Argo 2023' }, busca), false);
+});
+
+test('chaves na mão: lê o JSON-LD, inclusive itens incompletos', () => {
+  const a = parseItensChaves(fixture('chavesnamao-itens.json'));
+  assert.equal(a.length, 2);
+  assert.deepEqual(a[0], {
+    fonte: 'chavesnamao',
+    idExterno: '9184338',
+    url: 'https://www.chavesnamao.com.br/carro/pr-maringa/volkswagen-nivus-1.0-tsi-200-comfortline-4p-2024-automatico-azul-RS99900/id-9184338/',
+    titulo: 'VOLKSWAGEN NIVUS 2024 1.0 TSI 200 COMFORTLINE 4P',
+    marca: 'VOLKSWAGEN',
+    modelo: 'NIVUS',
+    ano: 2024,
+    km: 59000,
+    preco: 99900,
+    cidade: 'Maringa',
+    estado: 'pr',
+    imagem: 'https://www.chavesnamao.com.br/imn/0600x0400/A/veiculos/1046351/9184338/volkswagen-nivus-em-maringa-pr-104c1e0fbeed-00.jpg',
+    vendedor: 'MONTE CARLO MULTIMARCAS',
+  });
+  assert.equal(a[1].preco, 104900);
+  assert.equal(a[1].ano, 2025);
+  assert.equal(a[1].cidade, 'Sao Jorge Do Ivai');
+});
+
+test('buscas por cidade: Mobiauto e Chaves na Mão montam a URL da cidade', () => {
+  const pr = BuscaSchema.parse({ ...busca, estado: 'PR', cidades: ['Maringá', 'Londrina'] });
+  assert.equal(mobiauto.url(pr, pr.veiculos[0], 1, 'Maringá'), 'https://www.mobiauto.com.br/comprar/carros/pr-maringa/chevrolet/onix');
+  assert.equal(chavesnamao.url(pr, pr.veiculos[1], 2, 'Londrina'), 'https://www.chavesnamao.com.br/carros/pr-londrina/hyundai-hb20/?pg=2');
+  assert.equal(chavesnamao.url(pr, pr.veiculos[0], 1), 'https://www.chavesnamao.com.br/carros/pr/chevrolet-onix/');
+  assert.equal(olx.maxPaginas?.(pr), 6);
+});
+
+test('filtros: cidade da região é aceita, acentos não importam', () => {
+  const pr = BuscaSchema.parse({ ...busca, estado: 'PR', cidades: ['Maringá'], regiao: ['São Jorge do Ivaí'], anoMin: undefined, precoMax: undefined, kmMax: undefined });
+  const [, onix] = parseItensChaves(fixture('chavesnamao-itens.json'));
+  assert.equal(atendeBusca(onix, pr), true);
+  assert.equal(atendeBusca({ ...onix, cidade: 'Curitiba' }, pr), false);
+});
+
+test('maringa.com: lê os cards e junta a versão ao título', () => {
+  const a = parseCardsMaringaCom(fixture('maringacom-cards.json'));
+  assert.equal(a.length, 2);
+  assert.deepEqual(a[0], {
+    fonte: 'maringacom',
+    idExterno: '203500',
+    url: 'https://classificados.maringa.com/203500/onix-2018-de-particular/maringa/pr',
+    titulo: 'ONIX 2018 DE PARTICULAR, SEM INTERMEDIARIOS (CHEVROLET Onix)',
+    ano: 2018,
+    km: 98000,
+    preco: 52000,
+    cidade: 'Maringa',
+    estado: 'pr',
+    imagem: 'https://classificados.maringa.com/storage/classificados/x.jpg',
+  });
+  assert.equal(a[1].titulo, 'Onix (CHEVROLET (GM) Onix)');
+  assert.equal(a[1].cidade, 'Sarandi');
+  assert.equal(a[1].km, undefined);
+});
+
+test('maringa.com: só vale para buscas no Paraná', () => {
+  assert.equal(maringacom.aplicavel?.(busca), false);
+  assert.equal(maringacom.aplicavel?.(BuscaSchema.parse({ ...busca, estado: 'PR' })), true);
+  assert.match(maringacom.url(busca, busca.veiculos[0], 2), /text=Onix&tipo=Carro&page=2$/);
 });

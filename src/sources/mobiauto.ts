@@ -69,8 +69,11 @@ export function parsePaginaMobiauto(p: PaginaMobiauto): Anuncio[] {
 
 export const mobiauto: Coletor = {
   nome: 'mobiauto',
-  url(busca, v, pagina) {
-    const base = `https://www.mobiauto.com.br/comprar/carros/${busca.estado}/${slug(v.marca)}/${slug(v.modelo)}`;
+  porCidade: true,
+  url(busca, v, pagina, cidade) {
+    // Com cidade (ex.: pr-maringa) a Mobiauto já inclui as cidades vizinhas num raio.
+    const local = cidade ? `${busca.estado}-${slug(cidade)}` : busca.estado;
+    const base = `https://www.mobiauto.com.br/comprar/carros/${local}/${slug(v.marca)}/${slug(v.modelo)}`;
     return pagina > 1 ? `${base}?page=${pagina}` : base;
   },
   async extrair(page) {

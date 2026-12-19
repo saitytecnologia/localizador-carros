@@ -1,25 +1,29 @@
 import 'server-only';
 import { MongoClient } from 'mongodb';
 
+export type Fonte = 'olx' | 'mobiauto' | 'chavesnamao' | 'maringacom';
+export const NOMES_FONTES: Record<Fonte, string> = { olx: 'OLX', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com' };
+
 export interface Busca {
   id: string;
   nome: string;
   veiculos: { marca: string; modelo: string }[];
   estado: string;
   cidades: string[];
+  regiao?: string[];
   anoMin?: number;
   anoMax?: number;
   precoMin?: number;
   precoMax?: number;
   kmMax?: number;
   palavras: string[];
-  fontes: ('olx' | 'mobiauto')[];
+  fontes: Fonte[];
   ativa: boolean;
   ultimaColetaEm?: Date | null;
 }
 
 export interface Anuncio {
-  fonte: 'olx' | 'mobiauto';
+  fonte: Fonte;
   idExterno: string;
   url: string;
   titulo: string;

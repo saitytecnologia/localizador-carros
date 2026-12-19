@@ -1,19 +1,19 @@
 [
   {
-    "id": "onix-sp",
-    "nome": "Onix ou HB20 em SP até 70 mil",
+    "id": "onix-hb20-norte-pr",
+    "nome": "Onix ou HB20 em Maringá, Londrina e região",
     "veiculos": [
       { "marca": "chevrolet", "modelo": "onix" },
       { "marca": "hyundai", "modelo": "hb20" }
     ],
-    "estado": "sp",
-    "cidades": ["São Paulo", "Guarulhos", "Osasco"],
+    "estado": "pr",
+    "cidades": ["Maringá", "Londrina"],
+    "regiao": ["Sarandi", "Paiçandu", "Marialva", "Mandaguari", "Mandaguaçu", "Cambé", "Ibiporã", "Rolândia", "Arapongas", "Apucarana"],
     "anoMin": 2019,
-    "anoMax": 2024,
-    "precoMax": 70000,
-    "kmMax": 80000,
+    "precoMax": 80000,
+    "kmMax": 90000,
     "palavras": [],
-    "fontes": ["olx", "mobiauto"],
+    "fontes": ["olx", "mobiauto", "chavesnamao", "maringacom"],
     "ativa": true
   }
 ]

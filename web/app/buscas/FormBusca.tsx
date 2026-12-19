@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useActionState } from 'react';
 import { salvarBusca } from './actions';
 
+const NOMES = { olx: 'OLX', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (PR)' };
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 
 export interface ValoresBusca {
@@ -12,6 +13,7 @@ export interface ValoresBusca {
   veiculos?: { marca: string; modelo: string }[];
   estado?: string;
   cidades?: string[];
+  regiao?: string[];
   anoMin?: number;
   anoMax?: number;
   precoMin?: number;
@@ -37,7 +39,7 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
       </div>
       <div>
         <label className="rotulo">Estado</label>
-        <select name="estado" defaultValue={(v.estado ?? 'sp').toUpperCase()} className="campo">
+        <select name="estado" defaultValue={(v.estado ?? 'pr').toUpperCase()} className="campo">
           {UFS.map((u) => (
             <option key={u} value={u}>{u}</option>
           ))}
@@ -45,7 +47,11 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
       </div>
       <div className="col-span-2">
         <label className="rotulo">Cidades (separadas por vírgula, vazio = estado todo)</label>
-        <input name="cidades" defaultValue={v.cidades?.join(', ')} placeholder="São Paulo, Guarulhos" className="campo" />
+        <input name="cidades" defaultValue={v.cidades?.join(', ')} placeholder="Maringá, Londrina" className="campo" />
+      </div>
+      <div className="col-span-2 md:col-span-6">
+        <label className="rotulo">Cidades da região também aceitas (sem busca própria)</label>
+        <input name="regiao" defaultValue={v.regiao?.join(', ')} placeholder="Sarandi, Paiçandu, Cambé, Ibiporã" className="campo" />
       </div>
       <div className="col-span-2 row-span-2 md:col-span-2">
         <label className="rotulo">Veículos (um por linha: marca modelo)</label>
@@ -83,10 +89,10 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
         <input name="palavras" defaultValue={v.palavras?.join(', ')} placeholder="automático, LTZ" className="campo" />
       </div>
       <fieldset className="col-span-2 flex flex-wrap items-center gap-4 text-sm">
-        {['olx', 'mobiauto'].map((f) => (
+        {Object.entries(NOMES).map(([f, nome]) => (
           <label key={f} className="flex items-center gap-1.5">
             <input type="checkbox" name="fontes" value={f} defaultChecked={v.fontes ? v.fontes.includes(f) : true} />
-            {f === 'olx' ? 'OLX' : 'Mobiauto'}
+            {nome}
           </label>
         ))}
         <label className="flex items-center gap-1.5">

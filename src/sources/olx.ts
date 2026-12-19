@@ -55,6 +55,9 @@ export function parseCardsOlx(cards: CardOlx[]): Anuncio[] {
 
 export const olx: Coletor = {
   nome: 'olx',
+  // A OLX só filtra por estado de forma confiável. Quando a busca é por cidades, olhamos mais
+  // páginas (as mais recentes do estado) e o filtro de cidade separa as que interessam.
+  maxPaginas: (busca) => (busca.cidades.length ? 6 : undefined),
   url(busca, v, pagina) {
     // O caminho /marca/modelo não filtra de verdade na OLX; a busca por texto (q) sim.
     const base = `https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/estado-${busca.estado}`;

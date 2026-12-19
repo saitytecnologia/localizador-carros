@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { db } from '@/lib/db';
+import { db, NOMES_FONTES } from '@/lib/db';
 import { brl, haQuanto } from '@/lib/formato';
 import { alternarBusca, excluirBusca } from './actions';
 import { FormBusca } from './FormBusca';
@@ -27,7 +27,7 @@ export default async function Buscas({ searchParams }: { searchParams: Promise<{
                 <Link href={`/?busca=${b.id}`} className="font-semibold hover:underline">{b.nome}</Link>
                 <p className="text-sm text-stone-600">
                   {b.veiculos.map((v) => `${v.marca} ${v.modelo}`).join(', ')} · {b.estado.toUpperCase()}
-                  {b.cidades.length > 0 && ` (${b.cidades.join(', ')})`}
+                  {b.cidades.length > 0 && ` (${b.cidades.join(', ')}${b.regiao?.length ? ` + ${b.regiao.length} cidades da região` : ''})`}
                 </p>
                 <p className="text-xs text-stone-500">
                   {[
@@ -35,7 +35,7 @@ export default async function Buscas({ searchParams }: { searchParams: Promise<{
                     (b.precoMin || b.precoMax) && `${brl(b.precoMin)} a ${brl(b.precoMax)}`,
                     b.kmMax && `até ${b.kmMax.toLocaleString('pt-BR')} km`,
                     b.palavras.length > 0 && `com "${b.palavras.join('", "')}"`,
-                    b.fontes.join(' + ').toUpperCase(),
+                    b.fontes.map((f) => NOMES_FONTES[f] ?? f).join(' + '),
                   ]
                     .filter(Boolean)
                     .join(' · ')}

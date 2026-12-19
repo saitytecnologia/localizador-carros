@@ -20,13 +20,14 @@ const Schema = z.object({
   veiculos: z.array(z.object({ marca: z.string(), modelo: z.string().min(1) })).min(1, 'Informe pelo menos um veículo'),
   estado: z.string().length(2),
   cidades: z.array(z.string()),
+  regiao: z.array(z.string()),
   anoMin: z.number().int().optional(),
   anoMax: z.number().int().optional(),
   precoMin: z.number().optional(),
   precoMax: z.number().optional(),
   kmMax: z.number().optional(),
   palavras: z.array(z.string()),
-  fontes: z.array(z.enum(['olx', 'mobiauto'])).min(1, 'Escolha pelo menos um site'),
+  fontes: z.array(z.enum(['olx', 'mobiauto', 'chavesnamao', 'maringacom'])).min(1, 'Escolha pelo menos um site'),
   ativa: z.boolean(),
 });
 
@@ -46,6 +47,7 @@ export async function salvarBusca(_: unknown, form: FormData) {
       }),
     estado: String(form.get('estado') ?? '').toLowerCase(),
     cidades: lista(form.get('cidades')),
+    regiao: lista(form.get('regiao')),
     anoMin: numero(form.get('anoMin')),
     anoMax: numero(form.get('anoMax')),
     precoMin: numero(form.get('precoMin')),

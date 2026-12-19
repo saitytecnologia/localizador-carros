@@ -5,8 +5,10 @@ aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
 
 | Site | Situação |
 |------|----------|
-| OLX | ✅ funciona rodando no seu PC (bloqueia servidores na nuvem) |
-| Mobiauto | ✅ |
+| OLX | ✅ funciona rodando no seu PC (bloqueia servidores na nuvem); filtra por estado, então com cidades olhamos as 6 páginas mais recentes |
+| Mobiauto | ✅ busca por cidade (já inclui as vizinhas) |
+| Chaves na Mão | ✅ busca por cidade |
+| Classificados Maringa.com | ✅ regional (só em buscas no PR) |
 | Webmotors | ❌ bloqueia navegador automatizado (PerimeterX) |
 | iCarros | ❌ não tem mais classificados, só catálogo |
 | Facebook Marketplace | ❌ exige login |
@@ -63,15 +65,16 @@ A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publ
 ```jsonc
 {
   "id": "onix-sp",                     // identificador (minúsculas e hífen)
-  "nome": "Onix ou HB20 em SP até 70 mil",
+  "nome": "Onix ou HB20 no norte do PR",
   "veiculos": [{ "marca": "chevrolet", "modelo": "onix" }, { "marca": "hyundai", "modelo": "hb20" }],
-  "estado": "sp",
-  "cidades": ["São Paulo", "Guarulhos"], // vazio = estado inteiro
+  "estado": "pr",
+  "cidades": ["Maringá", "Londrina"],   // buscadas uma a uma; vazio = estado inteiro
+  "regiao": ["Sarandi", "Cambé"],        // vizinhas aceitas no filtro, sem busca própria
   "anoMin": 2019, "anoMax": 2024,
   "precoMin": 30000, "precoMax": 70000,
   "kmMax": 80000,
   "palavras": ["automático"],           // todas precisam aparecer no título
-  "fontes": ["olx", "mobiauto"],
+  "fontes": ["olx", "mobiauto", "chavesnamao", "maringacom"],
   "ativa": true
 }
 ```
@@ -102,7 +105,7 @@ registre em `src/sources/index.ts` e adicione o nome em `FONTES` (`src/types.ts`
 ```
 src/
   collect.ts        # coleta: percorre buscas, fontes e páginas
-  sources/          # um leitor por site (olx, mobiauto)
+  sources/          # um leitor por site (olx, mobiauto, chavesnamao, maringacom)
   filtros.ts        # confere ano, preço, km, cidade, palavras
   db.ts             # MongoDB: anúncios, histórico de preço, alertas
   notificar.ts      # monta e envia o e-mail

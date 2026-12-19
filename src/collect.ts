@@ -20,55 +20,60 @@ async function coletarBusca(db: Db, busca: BuscaSalva, contexto: Awaited<ReturnT
 
   for (const fonte of busca.fontes) {
     const coletor = coletores[fonte];
+    if (coletor.aplicavel && !coletor.aplicavel(busca)) continue;
+    const cidades = coletor.porCidade && busca.cidades.length ? busca.cidades : [undefined];
+    const maxPaginas = coletor.maxPaginas?.(busca) ?? config.maxPaginas;
+    const vistos = new Set<string>();
     for (const veiculo of busca.veiculos) {
-      const vistos = new Set<string>();
-      for (let pagina = 1; pagina <= config.maxPaginas; pagina++) {
-        const url = coletor.url(busca, veiculo, pagina);
-        const page = await contexto.newPage();
-        let anuncios: Anuncio[] = [];
-        try {
-          const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
-          if (resp && resp.status() >= 400) {
-            log(`  ${fonte}: HTTP ${resp.status()} em ${url} (pode ser bloqueio do site)`);
+      for (const cidade of cidades) {
+        for (let pagina = 1; pagina <= maxPaginas; pagina++) {
+          const url = coletor.url(busca, veiculo, pagina, cidade);
+          const page = await contexto.newPage();
+          let anuncios: Anuncio[] = [];
+          try {
+            const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+            if (resp && resp.status() >= 400) {
+              log(`  ${fonte}: HTTP ${resp.status()} em ${url} (pode ser bloqueio do site)`);
+              break;
+            }
+            anuncios = await coletor.extrair(page);
+          } catch (e) {
+            log(`  ${fonte}: erro em ${url}:`, (e as Error).message);
             break;
+          } finally {
+            await page.close();
           }
-          anuncios = await coletor.extrair(page);
-        } catch (e) {
-          log(`  ${fonte}: erro em ${url}:`, (e as Error).message);
-          break;
-        } finally {
-          await page.close();
-        }
 
-        const ineditos = anuncios.filter((a) => !vistos.has(a.idExterno));
-        ineditos.forEach((a) => vistos.add(a.idExterno));
-        log(`  ${fonte} ${veiculo.modelo} p${pagina}: ${anuncios.length} anúncios`);
-        if (!ineditos.length) break; // acabaram as páginas
+          const ineditos = anuncios.filter((a) => !vistos.has(a.idExterno));
+          ineditos.forEach((a) => vistos.add(a.idExterno));
+          log(`  ${fonte} ${veiculo.modelo}${cidade ? ` (${cidade})` : ''} p${pagina}: ${anuncios.length} anúncios, ${ineditos.length} inéditos`);
+          if (!ineditos.length) break; // acabaram as páginas
 
-        for (const a of ineditos.filter((x) => atendeBusca(x, busca))) {
-          total++;
-          const { mudanca, precoAnterior } = await salvarAnuncio(db, a, busca.id);
-          if (!mudanca || primeiraVez) continue;
-          if (mudanca === 'novo') novos++;
-          else baixas++;
-          await alertas.insertOne({
-            tipo: mudanca,
-            buscaId: busca.id,
-            fonte: a.fonte,
-            idExterno: a.idExterno,
-            titulo: a.titulo,
-            url: a.url,
-            preco: a.preco,
-            precoAnterior,
-            ano: a.ano,
-            km: a.km,
-            cidade: a.cidade,
-            imagem: a.imagem,
-            criadoEm: new Date(),
-            enviadoEm: null,
-          });
+          for (const a of ineditos.filter((x) => atendeBusca(x, busca))) {
+            total++;
+            const { mudanca, precoAnterior } = await salvarAnuncio(db, a, busca.id);
+            if (!mudanca || primeiraVez) continue;
+            if (mudanca === 'novo') novos++;
+            else baixas++;
+            await alertas.insertOne({
+              tipo: mudanca,
+              buscaId: busca.id,
+              fonte: a.fonte,
+              idExterno: a.idExterno,
+              titulo: a.titulo,
+              url: a.url,
+              preco: a.preco,
+              precoAnterior,
+              ano: a.ano,
+              km: a.km,
+              cidade: a.cidade,
+              imagem: a.imagem,
+              criadoEm: new Date(),
+              enviadoEm: null,
+            });
+          }
+          await dormir(config.pausaMs);
         }
-        await dormir(config.pausaMs);
       }
     }
   }
