@@ -45,7 +45,7 @@ export interface Anuncio {
 const g = globalThis as unknown as { _mongo?: MongoClient };
 
 export function db() {
-  g._mongo ??= new MongoClient(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017');
+  g._mongo ??= new MongoClient(process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017', { ignoreUndefined: true });
   const d = g._mongo.db(process.env.MONGODB_DB ?? 'localizador_carros');
   return {
     buscas: d.collection<Busca>('buscas'),

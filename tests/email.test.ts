@@ -18,3 +18,10 @@ test('e-mail agrupa por busca, mostra baixas e escapa HTML', () => {
   assert.match(html, /26\.000 km/);
   assert.match(texto, /BAIXOU R\$\s58\.000 -> R\$\s55\.000/);
 });
+
+test('e-mail não quebra com km e preço nulos (como vêm do MongoDB)', () => {
+  const a = { ...base, tipo: 'novo' as const, idExterno: '3', titulo: 'Versa', preco: null, km: null } as unknown as Alerta;
+  const { html, texto } = montarEmail([a], {});
+  assert.match(html, /Versa/);
+  assert.match(texto, /NOVO —/);
+});

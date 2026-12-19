@@ -4,7 +4,7 @@ import { config } from './config.js';
 import { colecoes } from './db.js';
 import type { Alerta } from './types.js';
 
-const brl = (n?: number) => (n === undefined ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }));
+const brl = (n?: number | null) => (n == null ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }));
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export function emailConfigurado() {
@@ -35,7 +35,7 @@ export function montarEmail(alertas: Alerta[], nomesBuscas: Record<string, strin
       <td style="padding:8px;vertical-align:top;font-family:Arial,sans-serif;font-size:14px">
         <a href="${esc(a.url)}" style="color:#1a56db;font-weight:bold;text-decoration:none">${esc(a.titulo)}</a><br>
         ${a.tipo === 'baixou' ? `<span style="color:#0a7a32;font-weight:bold">Baixou: ${brl(a.precoAnterior)} → ${brl(a.preco)}</span>` : `<b>${brl(a.preco)}</b> <span style="background:#e0edff;padding:1px 6px;border-radius:8px;font-size:12px">novo</span>`}<br>
-        <span style="color:#555">${[a.ano, a.km !== undefined ? `${a.km.toLocaleString('pt-BR')} km` : null, a.cidade, a.fonte.toUpperCase()].filter(Boolean).join(' · ')}</span>
+        <span style="color:#555">${[a.ano, a.km != null ? `${a.km.toLocaleString('pt-BR')} km` : null, a.cidade, a.fonte.toUpperCase()].filter(Boolean).join(' · ')}</span>
       </td>
     </tr>`;
 

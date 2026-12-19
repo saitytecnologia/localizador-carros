@@ -134,7 +134,7 @@ export default async function Anuncios({ searchParams }: { searchParams: Promise
                     )}
                   </div>
                   <p className="text-xs text-stone-600">
-                    {[a.ano, a.km !== undefined ? `${a.km.toLocaleString('pt-BR')} km` : null, a.cidade].filter(Boolean).join(' · ')}
+                    {[a.ano, a.km != null ? `${a.km.toLocaleString('pt-BR')} km` : null, a.cidade].filter(Boolean).join(' · ')}
                   </p>
                   {a.historicoPreco.length > 1 && (
                     <p className="text-[11px] text-stone-500">Preços: {a.historicoPreco.map((h) => brl(h.preco)).join(' → ')}</p>

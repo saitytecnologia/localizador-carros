@@ -20,7 +20,7 @@ export function atendeBusca(a: Anuncio, b: Busca): boolean {
   if (b.anoMax && a.ano && a.ano > b.anoMax) return false;
   if (b.precoMin && a.preco && a.preco < b.precoMin) return false;
   if (b.precoMax && (!a.preco || a.preco > b.precoMax)) return false;
-  if (b.kmMax && a.km !== undefined && a.km > b.kmMax) return false;
+  if (b.kmMax && a.km != null && a.km > b.kmMax) return false;
   if (b.cidades.length && a.cidade) {
     const aceitas = [...b.cidades, ...b.regiao].map(slug);
     if (!aceitas.includes(slug(a.cidade))) return false;

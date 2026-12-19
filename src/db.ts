@@ -7,7 +7,8 @@ export type BuscaSalva = Busca & { ultimaColetaEm?: Date | null };
 let client: MongoClient | null = null;
 
 export async function conectar(): Promise<Db> {
-  client ??= new MongoClient(config.mongoUri);
+  // ignoreUndefined: campo sem valor não é gravado (em vez de virar null no banco).
+  client ??= new MongoClient(config.mongoUri, { ignoreUndefined: true });
   await client.connect();
   const db = client.db(config.mongoDb);
   await Promise.all([

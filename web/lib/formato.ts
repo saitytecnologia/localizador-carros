@@ -1,5 +1,5 @@
-export const brl = (n?: number) =>
-  n === undefined ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+export const brl = (n?: number | null) =>
+  n == null ? '—' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 export function haQuanto(d: Date) {
   const min = Math.round((Date.now() - new Date(d).getTime()) / 60000);
