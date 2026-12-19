@@ -13,7 +13,7 @@
     "precoMax": 80000,
     "kmMax": 90000,
     "palavras": [],
-    "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa", "localiza"],
+    "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa"],
     "ativa": true,
     "intervaloMin": 60
   }

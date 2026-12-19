@@ -6,9 +6,9 @@ import { salvarBusca } from './actions';
 import { SeletorCidades } from './SeletorCidades';
 import { SeletorVeiculos } from './SeletorVeiculos';
 
-const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)', socarrao: 'SóCarrão (PR)', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá (PR)', localiza: 'Localiza Seminovos' };
+const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)', socarrao: 'SóCarrão (PR)', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá (PR)', localiza: 'Localiza Seminovos (bloqueia)' };
 // Sites que hoje recusam navegador automatizado (HTTP 403): vêm desmarcados.
-const BLOQUEADOS = ['olx', 'maringacom'];
+const BLOQUEADOS = ['olx', 'maringacom', 'localiza'];
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 
 export interface ValoresBusca {

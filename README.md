@@ -11,7 +11,7 @@ aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
 | UsadosBR | ✅ busca por cidade |
 | SóCarrão | ✅ regional (Londrina e norte do PR) |
 | Veículos Maringá | ✅ regional (lojas de Maringá) |
-| Localiza Seminovos | ✅ estoque por cidade |
+| Localiza Seminovos | ⚠️ bloqueia navegador automatizado (HTTP 403) |
 | FeiraCar | ↪️ redireciona para o SóCarrão |
 | Classificados Maringa.com | ⚠️ regional (PR), mas bloqueia navegador automatizado (HTTP 403) |
 | Webmotors | ❌ bloqueia navegador automatizado (PerimeterX) |
@@ -80,7 +80,7 @@ A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publ
   "precoMin": 30000, "precoMax": 70000,
   "kmMax": 80000,
   "palavras": ["automático"],           // todas precisam aparecer no título
-  "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa", "localiza"],
+  "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa"],
   "ativa": true,
   "intervaloMin": 60                   // verificar a cada 60 minutos
 }
@@ -105,7 +105,7 @@ Para ver o navegador trabalhando, coloque `HEADLESS=false` no `.env`.
 
 ### Sites que bloqueiam coleta automática
 
-OLX e Classificados Maringa.com respondem HTTP 403 para navegador automatizado (proteção
+OLX, Classificados Maringa.com e Localiza Seminovos respondem HTTP 403 para navegador automatizado (proteção
 antirrobô). O projeto não tenta contornar isso: deixe esses sites desmarcados na busca e use os
 alertas do próprio site (na OLX, "Salvar busca" com notificação).
 
