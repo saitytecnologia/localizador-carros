@@ -14,7 +14,9 @@
     "email:teste": "tsx src/cli/email-teste.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "postinstall": "playwright install chromium || echo \"Aviso: nao consegui baixar o Chromium. Rode: npx playwright install chromium\""
+    "postinstall": "playwright install chromium || echo \"Aviso: nao consegui baixar o Chromium. Rode: npx playwright install chromium\"",
+    "web": "npm --prefix web run dev",
+    "web:instalar": "npm --prefix web install"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

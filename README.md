@@ -44,7 +44,21 @@ powershell -ExecutionPolicy Bypass -File scripts\agendar-windows.ps1
 Ative a verificação em duas etapas e crie uma **senha de app** em
 <https://myaccount.google.com/apppasswords>. Use essa senha em `SMTP_PASS`.
 
-## Buscas
+## Tela de anúncios e buscas
+
+```powershell
+npm run web:instalar   # só na primeira vez
+npm run web            # abre em http://localhost:3000
+```
+
+- **Anúncios**: filtra por busca, texto, preço, ano, km e site; ordena por mais recentes,
+  menor preço, menor km ou maior queda de preço; mostra o histórico de preço de cada anúncio.
+- **Minhas buscas**: cria, edita, pausa e exclui buscas direto pela tela (sem mexer em JSON).
+
+A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publicar a pasta
+`web/` na Vercel e acessar pelo celular.
+
+## Buscas (pelo arquivo)
 
 ```jsonc
 {
@@ -73,6 +87,7 @@ mostra quantos anúncios cada busca já juntou.
 | `npm run buscas:importar [arquivo]` | grava/atualiza as buscas no banco |
 | `npm run buscas:listar` | lista as buscas e a última coleta |
 | `npm run email:teste` | manda um e-mail de teste |
+| `npm run web` | abre a tela em http://localhost:3000 |
 | `npm test` | testes (leitores dos sites, filtros, banco e e-mail) |
 
 Para ver o navegador trabalhando, coloque `HEADLESS=false` no `.env`.
@@ -92,6 +107,7 @@ src/
   db.ts             # MongoDB: anúncios, histórico de preço, alertas
   notificar.ts      # monta e envia o e-mail
 scripts/            # agendamento no Windows
+web/                # tela em Next.js (anúncios e buscas)
 ```
 
 Uso pessoal: respeite os termos de uso dos sites e mantenha intervalos razoáveis entre coletas.
