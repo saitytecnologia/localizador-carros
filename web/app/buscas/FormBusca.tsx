@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import { salvarBusca } from './actions';
 import { SeletorCidades } from './SeletorCidades';
+import { SeletorVeiculos } from './SeletorVeiculos';
 
 const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)', socarrao: 'SóCarrão (PR)', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá (PR)', localiza: 'Localiza Seminovos' };
 // Sites que hoje recusam navegador automatizado (HTTP 403): vêm desmarcados.
@@ -51,17 +52,7 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
         </select>
       </div>
       <SeletorCidades estado={uf} cidadesIniciais={v.cidades ?? []} regiaoInicial={v.regiao ?? []} />
-      <div className="col-span-2 row-span-2 md:col-span-2">
-        <label className="rotulo">Veículos (um por linha: marca modelo)</label>
-        <textarea
-          name="veiculos"
-          required
-          rows={4}
-          defaultValue={v.veiculos?.map((x) => `${x.marca} ${x.modelo}`).join('\n')}
-          placeholder={'chevrolet onix\nhyundai hb20'}
-          className="campo"
-        />
-      </div>
+      <SeletorVeiculos iniciais={v.veiculos ?? []} />
       <div>
         <label className="rotulo">Ano de</label>
         <input name="anoMin" type="number" defaultValue={v.anoMin} className="campo" />

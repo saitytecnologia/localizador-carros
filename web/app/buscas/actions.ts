@@ -38,7 +38,9 @@ export async function salvarBusca(_: unknown, form: FormData) {
     id: String(form.get('id') || slug(nome)),
     nome,
     // Uma linha por veículo: "marca modelo" (ex.: "chevrolet onix", "hyundai hb20")
-    veiculos: String(form.get('veiculos') ?? '')
+    veiculos: form.get('veiculosJson')
+      ? (JSON.parse(String(form.get('veiculosJson'))) as { marca: string; modelo: string }[]).map((v) => ({ marca: v.marca.trim(), modelo: v.modelo.trim() }))
+      : String(form.get('veiculos') ?? '')
       .split('\n')
       .map((l) => l.trim())
       .filter(Boolean)
@@ -61,7 +63,7 @@ export async function salvarBusca(_: unknown, form: FormData) {
   };
   const r = Schema.safeParse(dados);
   if (!r.success) return { erro: r.error.issues.map((i) => i.message).join('. ') };
-  if (r.data.veiculos.some((v) => !v.modelo)) return { erro: 'Escreva cada veículo como "marca modelo", um por linha' };
+  if (r.data.veiculos.some((v) => !v.marca || !v.modelo)) return { erro: 'Escolha marca e modelo de cada veículo' };
 
   const { id, ...resto } = r.data;
   const definidos = Object.fromEntries(Object.entries(resto).filter(([, x]) => x !== undefined));
