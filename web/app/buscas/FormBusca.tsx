@@ -5,7 +5,7 @@ import { useActionState, useState } from 'react';
 import { salvarBusca } from './actions';
 import { SeletorCidades } from './SeletorCidades';
 
-const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)', socarrao: 'SóCarrão (PR)', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá (PR)' };
+const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)', socarrao: 'SóCarrão (PR)', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá (PR)', localiza: 'Localiza Seminovos' };
 // Sites que hoje recusam navegador automatizado (HTTP 403): vêm desmarcados.
 const BLOQUEADOS = ['olx', 'maringacom'];
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');

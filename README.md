@@ -11,6 +11,7 @@ aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
 | UsadosBR | ✅ busca por cidade |
 | SóCarrão | ✅ regional (Londrina e norte do PR) |
 | Veículos Maringá | ✅ regional (lojas de Maringá) |
+| Localiza Seminovos | ✅ estoque por cidade |
 | FeiraCar | ↪️ redireciona para o SóCarrão |
 | Classificados Maringa.com | ⚠️ regional (PR), mas bloqueia navegador automatizado (HTTP 403) |
 | Webmotors | ❌ bloqueia navegador automatizado (PerimeterX) |
@@ -79,7 +80,7 @@ A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publ
   "precoMin": 30000, "precoMax": 70000,
   "kmMax": 80000,
   "palavras": ["automático"],           // todas precisam aparecer no título
-  "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa"],
+  "fontes": ["mobiauto", "chavesnamao", "socarrao", "usadosbr", "veiculosmaringa", "localiza"],
   "ativa": true,
   "intervaloMin": 60                   // verificar a cada 60 minutos
 }
@@ -118,7 +119,7 @@ registre em `src/sources/index.ts` e adicione o nome em `FONTES` (`src/types.ts`
 ```
 src/
   collect.ts        # coleta: percorre buscas, fontes e páginas
-  sources/          # um leitor por site (olx, mobiauto, chavesnamao, maringacom, socarrao, usadosbr, veiculosmaringa)
+  sources/          # um leitor por site (olx, mobiauto, chavesnamao, maringacom, socarrao, usadosbr, veiculosmaringa, localiza)
   filtros.ts        # confere ano, preço, km, cidade, palavras
   db.ts             # MongoDB: anúncios, histórico de preço, alertas
   notificar.ts      # monta e envia o e-mail

@@ -5,6 +5,8 @@ export interface Coletor {
   nome: Fonte;
   /** false: o site não serve para esta busca (ex.: site regional de outro estado). */
   aplicavel?: (busca: Busca) => boolean;
+  /** false: a página não filtra por modelo; percorremos uma vez só e o filtro separa os modelos. */
+  porVeiculo?: boolean;
   /** true: o site busca por cidade, então fazemos uma busca para cada cidade da lista. */
   porCidade?: boolean;
   /** Limite de páginas próprio (senão usa MAX_PAGINAS_POR_BUSCA). */

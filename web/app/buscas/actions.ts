@@ -27,7 +27,7 @@ const Schema = z.object({
   precoMax: z.number().optional(),
   kmMax: z.number().optional(),
   palavras: z.array(z.string()),
-  fontes: z.array(z.enum(['olx', 'mobiauto', 'chavesnamao', 'maringacom', 'socarrao', 'usadosbr', 'veiculosmaringa'])).min(1, 'Escolha pelo menos um site'),
+  fontes: z.array(z.enum(['olx', 'mobiauto', 'chavesnamao', 'maringacom', 'socarrao', 'usadosbr', 'veiculosmaringa', 'localiza'])).min(1, 'Escolha pelo menos um site'),
   ativa: z.boolean(),
   intervaloMin: z.number().int().min(5, 'O intervalo mínimo é 5 minutos'),
 });

@@ -1,8 +1,8 @@
 import 'server-only';
 import { MongoClient } from 'mongodb';
 
-export type Fonte = 'olx' | 'mobiauto' | 'chavesnamao' | 'maringacom' | 'socarrao' | 'usadosbr' | 'veiculosmaringa';
-export const NOMES_FONTES: Record<Fonte, string> = { olx: 'OLX', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com', socarrao: 'SóCarrão', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá' };
+export type Fonte = 'olx' | 'mobiauto' | 'chavesnamao' | 'maringacom' | 'socarrao' | 'usadosbr' | 'veiculosmaringa' | 'localiza';
+export const NOMES_FONTES: Record<Fonte, string> = { olx: 'OLX', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com', socarrao: 'SóCarrão', usadosbr: 'UsadosBR', veiculosmaringa: 'Veículos Maringá', localiza: 'Localiza Seminovos' };
 
 export interface Busca {
   id: string;

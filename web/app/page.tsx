@@ -85,6 +85,7 @@ export default async function Anuncios({ searchParams }: { searchParams: Promise
             <option value="socarrao">SóCarrão</option>
             <option value="usadosbr">UsadosBR</option>
             <option value="veiculosmaringa">Veículos Maringá</option>
+            <option value="localiza">Localiza Seminovos</option>
           </select>
         </div>
         <div className="col-span-2">

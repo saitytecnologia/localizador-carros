@@ -7,6 +7,7 @@ import { parseCardsMaringaCom, maringacom } from '../src/sources/maringacom.js';
 import { parseCardsSoCarrao, socarrao } from '../src/sources/socarrao.js';
 import { parseVeiculosUsadosBr, usadosbr } from '../src/sources/usadosbr.js';
 import { parseCardsVeiculosMaringa, veiculosmaringa } from '../src/sources/veiculosmaringa.js';
+import { localiza, parseItensLocaliza } from '../src/sources/localiza.js';
 import { mobiauto, parsePaginaMobiauto } from '../src/sources/mobiauto.js';
 import { olx, parseCardsOlx } from '../src/sources/olx.js';
 import { BuscaSchema } from '../src/types.js';
@@ -196,4 +197,16 @@ test('veículos maringá: uma página por modelo, cidade fixa', () => {
   assert.equal(a[0].vendedor, 'MR MULTIMARCAS');
   assert.equal(veiculosmaringa.maxPaginas?.(busca), 1);
   assert.equal(veiculosmaringa.url(busca, busca.veiculos[1], 1), 'https://veiculosmaringa.com.br/veiculos/carro/hyundai/hb20');
+});
+
+test('localiza: lê o JSON-LD da cidade, km vem da descrição', () => {
+  const a = parseItensLocaliza(fixture('localiza-itens.json'));
+  assert.equal(a.length, 1);
+  assert.deepEqual(
+    { id: a[0].idExterno, ano: a[0].ano, km: a[0].km, preco: a[0].preco, cidade: a[0].cidade },
+    { id: '464373', ano: 2025, km: 33847, preco: 76490, cidade: 'Maringá' },
+  );
+  const pr = BuscaSchema.parse({ ...busca, estado: 'PR' });
+  assert.equal(localiza.url(pr, pr.veiculos[0], 3, 'Londrina'), 'https://seminovos.localiza.com/carros/pr-londrina?page=3');
+  assert.equal(localiza.porVeiculo, false);
 });

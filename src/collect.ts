@@ -24,7 +24,8 @@ async function coletarBusca(db: Db, busca: BuscaSalva, contexto: Awaited<ReturnT
     const cidades = coletor.porCidade && busca.cidades.length ? busca.cidades : [undefined];
     const maxPaginas = coletor.maxPaginas?.(busca) ?? config.maxPaginas;
     const vistos = new Set<string>();
-    for (const veiculo of busca.veiculos) {
+    const veiculos = coletor.porVeiculo === false ? busca.veiculos.slice(0, 1) : busca.veiculos;
+    for (const veiculo of veiculos) {
       for (const cidade of cidades) {
         for (let pagina = 1; pagina <= maxPaginas; pagina++) {
           const url = coletor.url(busca, veiculo, pagina, cidade);
@@ -46,7 +47,7 @@ async function coletarBusca(db: Db, busca: BuscaSalva, contexto: Awaited<ReturnT
 
           const ineditos = anuncios.filter((a) => !vistos.has(a.idExterno));
           ineditos.forEach((a) => vistos.add(a.idExterno));
-          log(`  ${fonte} ${veiculo.modelo}${cidade ? ` (${cidade})` : ''} p${pagina}: ${anuncios.length} anúncios, ${ineditos.length} inéditos`);
+          log(`  ${fonte} ${coletor.porVeiculo === false ? 'todos' : veiculo.modelo}${cidade ? ` (${cidade})` : ''} p${pagina}: ${anuncios.length} anúncios, ${ineditos.length} inéditos`);
           if (!ineditos.length) break; // acabaram as páginas
 
           for (const a of ineditos.filter((x) => atendeBusca(x, busca))) {
