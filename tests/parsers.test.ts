@@ -4,6 +4,9 @@ import { test } from 'node:test';
 import { atendeBusca, estaNaHora } from '../src/filtros.js';
 import { chavesnamao, parseItensChaves } from '../src/sources/chavesnamao.js';
 import { parseCardsMaringaCom, maringacom } from '../src/sources/maringacom.js';
+import { parseCardsSoCarrao, socarrao } from '../src/sources/socarrao.js';
+import { parseVeiculosUsadosBr, usadosbr } from '../src/sources/usadosbr.js';
+import { parseCardsVeiculosMaringa, veiculosmaringa } from '../src/sources/veiculosmaringa.js';
 import { mobiauto, parsePaginaMobiauto } from '../src/sources/mobiauto.js';
 import { olx, parseCardsOlx } from '../src/sources/olx.js';
 import { BuscaSchema } from '../src/types.js';
@@ -156,4 +159,41 @@ test('intervalo: só coleta a busca quando passa o tempo dela', () => {
   assert.equal(estaNaHora({ intervaloMin: 15, ultimaColetaEm: ha(15) }, agora), true);
   assert.equal(estaNaHora({ ultimaColetaEm: ha(45) }, agora), false); // padrão 60
   assert.equal(busca.intervaloMin, 60);
+});
+
+test('sócarrão: lê os cards, preço do rodapé e cidade', () => {
+  const a = parseCardsSoCarrao(fixture('socarrao-cards.json'));
+  assert.equal(a.length, 2);
+  assert.equal(a[0].idExterno, '3307612');
+  assert.equal(a[0].titulo, 'Chevrolet Onix HATCH 1.0 12V Flex 5p Mec. 2024');
+  assert.equal(a[0].preco, 66990);
+  assert.equal(a[0].km, 75000);
+  assert.equal(a[0].cidade, 'Londrina');
+  assert.equal(a[1].cidade, 'Cambé');
+  assert.equal(a[1].preco, undefined);
+  const pr = BuscaSchema.parse({ ...busca, estado: 'PR' });
+  assert.equal(socarrao.url(pr, pr.veiculos[0], 2, 'Londrina'), 'https://www.socarrao.com.br/pr/londrina/chevrolet/onix?pagina=2');
+});
+
+test('usadosbr: lê o React Query do Next.js e monta a URL do anúncio', () => {
+  const a = parseVeiculosUsadosBr(fixture('usadosbr-veiculos.json'));
+  assert.equal(a.length, 1);
+  assert.equal(a[0].url, 'https://www.usadosbr.com/carros-e-utilitarios/chevrolet/onix/1-0-503/2019-branco-maringa-parana-904');
+  assert.equal(a[0].titulo, 'Chevrolet Onix 1.0 2019');
+  assert.equal(a[0].preco, 51900);
+  assert.equal(a[0].cidade, 'Maringá');
+  assert.match(a[0].imagem!, /^https:\/\/images\.usadosbr\.com\/manipulatedImages\//);
+  const pr = BuscaSchema.parse({ ...busca, estado: 'PR' });
+  assert.equal(usadosbr.url(pr, pr.veiculos[0], 2, 'Maringá'), 'https://www.usadosbr.com/carros/pr/maringa/chevrolet/onix?pagina=2');
+});
+
+test('veículos maringá: uma página por modelo, cidade fixa', () => {
+  const a = parseCardsVeiculosMaringa(fixture('veiculosmaringa-cards.json'));
+  assert.equal(a.length, 1);
+  assert.equal(a[0].titulo, 'Chevrolet Onix 1.4 MPFI LTZ 8V FLEX 4P MANUAL 2014');
+  assert.equal(a[0].preco, 49900);
+  assert.equal(a[0].cidade, 'Maringá');
+  assert.equal(a[0].vendedor, 'MR MULTIMARCAS');
+  assert.equal(veiculosmaringa.maxPaginas?.(busca), 1);
+  assert.equal(veiculosmaringa.url(busca, busca.veiculos[1], 1), 'https://veiculosmaringa.com.br/veiculos/carro/hyundai/hb20');
 });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const FONTES = ['olx', 'mobiauto', 'chavesnamao', 'maringacom'] as const;
+export const FONTES = ['olx', 'mobiauto', 'chavesnamao', 'maringacom', 'socarrao', 'usadosbr', 'veiculosmaringa'] as const;
 export type Fonte = (typeof FONTES)[number];
 
 export const BuscaSchema = z.object({

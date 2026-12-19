@@ -82,6 +82,9 @@ export default async function Anuncios({ searchParams }: { searchParams: Promise
             <option value="mobiauto">Mobiauto</option>
             <option value="chavesnamao">Chaves na Mão</option>
             <option value="maringacom">Maringa.com</option>
+            <option value="socarrao">SóCarrão</option>
+            <option value="usadosbr">UsadosBR</option>
+            <option value="veiculosmaringa">Veículos Maringá</option>
           </select>
         </div>
         <div className="col-span-2">
