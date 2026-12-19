@@ -32,7 +32,7 @@ function MultiSelect({
 
   return (
     <div className="relative">
-      <div className="campo flex min-h-[42px] flex-wrap items-center gap-1.5 py-1.5">
+      <div className="campo flex max-h-28 min-h-[42px] flex-wrap items-center gap-1.5 overflow-y-auto py-1.5">
         {valor.map((v) => (
           <span key={v} className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200">
             {v}
