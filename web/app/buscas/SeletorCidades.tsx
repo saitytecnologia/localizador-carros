@@ -27,6 +27,7 @@ function MultiSelect({
   const adicionar = (o: string) => {
     onChange([...valor, o]);
     setTexto('');
+    setAberto(false); // fecha a lista para ela não cobrir os botões de baixo
   };
 
   return (
