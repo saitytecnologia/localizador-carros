@@ -1,0 +1,19 @@
+[
+  {
+    "id": "onix-sp",
+    "nome": "Onix ou HB20 em SP até 70 mil",
+    "veiculos": [
+      { "marca": "chevrolet", "modelo": "onix" },
+      { "marca": "hyundai", "modelo": "hb20" }
+    ],
+    "estado": "sp",
+    "cidades": ["São Paulo", "Guarulhos", "Osasco"],
+    "anoMin": 2019,
+    "anoMax": 2024,
+    "precoMax": 70000,
+    "kmMax": 80000,
+    "palavras": [],
+    "fontes": ["olx", "mobiauto"],
+    "ativa": true
+  }
+]

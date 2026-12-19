@@ -1,0 +1,33 @@
+{
+  "name": "localizador-carros",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Busca anúncios de carros em vários sites (OLX, Mobiauto...) e avisa por e-mail quando aparece anúncio novo ou o preço cai.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "coletar": "tsx src/collect.ts",
+    "buscas:importar": "tsx src/cli/importar-buscas.ts",
+    "buscas:listar": "tsx src/cli/listar-buscas.ts",
+    "email:teste": "tsx src/cli/email-teste.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "playwright install chromium || echo \"Aviso: nao consegui baixar o Chromium. Rode: npx playwright install chromium\""
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.1",
+    "nodemailer": "^10.6.8",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "mongodb-memory-server": "^12.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

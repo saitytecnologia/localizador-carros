@@ -1,0 +1,97 @@
+# 🚗 Localizador de Carros
+
+Procura anúncios de carros em vários sites, guarda tudo no MongoDB e te avisa por e-mail quando
+aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
+
+| Site | Situação |
+|------|----------|
+| OLX | ✅ funciona rodando no seu PC (bloqueia servidores na nuvem) |
+| Mobiauto | ✅ |
+| Webmotors | ❌ bloqueia navegador automatizado (PerimeterX) |
+| iCarros | ❌ não tem mais classificados, só catálogo |
+| Facebook Marketplace | ❌ exige login |
+
+## Como funciona
+
+1. Você cadastra **buscas** (modelos, estado, cidades, ano, preço, km, palavras no título).
+2. `npm run coletar` abre um Chromium escondido, passa pelas primeiras páginas de cada site
+   (mais recentes primeiro), filtra os anúncios e salva no MongoDB com histórico de preço.
+3. Anúncios novos e baixas de preço viram alertas e vão num único e-mail.
+4. O Agendador de Tarefas do Windows roda isso de hora em hora.
+
+A primeira coleta de cada busca só grava o que já existe (sem e-mail), para não chegar uma
+enxurrada de alertas. Daí em diante você só recebe o que for novidade.
+
+## Instalação (Windows)
+
+Pré-requisitos: [Node.js 20+](https://nodejs.org) e um MongoDB — o mais simples é um cluster
+grátis no [MongoDB Atlas](https://www.mongodb.com/atlas) (ou o MongoDB Community instalado local).
+
+```powershell
+git clone https://github.com/saitytecnologia/localizador-carros.git
+cd localizador-carros
+npm install                 # também baixa o Chromium do Playwright
+copy .env.example .env      # preencha MONGODB_URI e os dados de e-mail
+copy buscas.example.json buscas.json   # edite com os carros que você quer
+npm run buscas:importar
+npm run email:teste         # confere se o e-mail chega
+npm run coletar             # primeira coleta
+powershell -ExecutionPolicy Bypass -File scripts\agendar-windows.ps1
+```
+
+### E-mail pelo Gmail
+
+Ative a verificação em duas etapas e crie uma **senha de app** em
+<https://myaccount.google.com/apppasswords>. Use essa senha em `SMTP_PASS`.
+
+## Buscas
+
+```jsonc
+{
+  "id": "onix-sp",                     // identificador (minúsculas e hífen)
+  "nome": "Onix ou HB20 em SP até 70 mil",
+  "veiculos": [{ "marca": "chevrolet", "modelo": "onix" }, { "marca": "hyundai", "modelo": "hb20" }],
+  "estado": "sp",
+  "cidades": ["São Paulo", "Guarulhos"], // vazio = estado inteiro
+  "anoMin": 2019, "anoMax": 2024,
+  "precoMin": 30000, "precoMax": 70000,
+  "kmMax": 80000,
+  "palavras": ["automático"],           // todas precisam aparecer no título
+  "fontes": ["olx", "mobiauto"],
+  "ativa": true
+}
+```
+
+Depois de editar `buscas.json`, rode `npm run buscas:importar` de novo. `npm run buscas:listar`
+mostra quantos anúncios cada busca já juntou.
+
+## Comandos
+
+| Comando | O que faz |
+|---------|-----------|
+| `npm run coletar` | roda uma coleta e envia os alertas pendentes |
+| `npm run buscas:importar [arquivo]` | grava/atualiza as buscas no banco |
+| `npm run buscas:listar` | lista as buscas e a última coleta |
+| `npm run email:teste` | manda um e-mail de teste |
+| `npm test` | testes (leitores dos sites, filtros, banco e e-mail) |
+
+Para ver o navegador trabalhando, coloque `HEADLESS=false` no `.env`.
+
+## Adicionar um site
+
+Crie `src/sources/<site>.ts` implementando a interface `Coletor` (`url()` e `extrair()`),
+registre em `src/sources/index.ts` e adicione o nome em `FONTES` (`src/types.ts`).
+
+## Estrutura
+
+```
+src/
+  collect.ts        # coleta: percorre buscas, fontes e páginas
+  sources/          # um leitor por site (olx, mobiauto)
+  filtros.ts        # confere ano, preço, km, cidade, palavras
+  db.ts             # MongoDB: anúncios, histórico de preço, alertas
+  notificar.ts      # monta e envia o e-mail
+scripts/            # agendamento no Windows
+```
+
+Uso pessoal: respeite os termos de uso dos sites e mantenha intervalos razoáveis entre coletas.
