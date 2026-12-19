@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { salvarBusca } from './actions';
+import { SeletorCidades } from './SeletorCidades';
 
-const NOMES = { olx: 'OLX', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (PR)' };
+const NOMES = { olx: 'OLX (bloqueia)', mobiauto: 'Mobiauto', chavesnamao: 'Chaves na Mão', maringacom: 'Maringa.com (bloqueia)' };
+// Sites que hoje recusam navegador automatizado (HTTP 403): vêm desmarcados.
+const BLOQUEADOS = ['olx', 'maringacom'];
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 
 export interface ValoresBusca {
@@ -29,6 +32,7 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
   const [estado, acao, salvando] = useActionState(salvarBusca, null);
   const v = valores ?? {};
   const editando = Boolean(v.id);
+  const [uf, setUf] = useState((v.estado ?? 'pr').toUpperCase());
 
   return (
     <form action={acao} className="grid grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-white p-4 md:grid-cols-6">
@@ -40,20 +44,13 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
       </div>
       <div>
         <label className="rotulo">Estado</label>
-        <select name="estado" defaultValue={(v.estado ?? 'pr').toUpperCase()} className="campo">
+        <select name="estado" value={uf} onChange={(e) => setUf(e.target.value)} className="campo">
           {UFS.map((u) => (
             <option key={u} value={u}>{u}</option>
           ))}
         </select>
       </div>
-      <div className="col-span-2">
-        <label className="rotulo">Cidades (separadas por vírgula, vazio = estado todo)</label>
-        <input name="cidades" defaultValue={v.cidades?.join(', ')} placeholder="Maringá, Londrina" className="campo" />
-      </div>
-      <div className="col-span-2 md:col-span-6">
-        <label className="rotulo">Cidades da região também aceitas (sem busca própria)</label>
-        <input name="regiao" defaultValue={v.regiao?.join(', ')} placeholder="Sarandi, Paiçandu, Cambé, Ibiporã" className="campo" />
-      </div>
+      <SeletorCidades estado={uf} cidadesIniciais={v.cidades ?? []} regiaoInicial={v.regiao ?? []} />
       <div className="col-span-2 row-span-2 md:col-span-2">
         <label className="rotulo">Veículos (um por linha: marca modelo)</label>
         <textarea
@@ -100,7 +97,7 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
       <fieldset className="col-span-2 flex flex-wrap items-center gap-4 text-sm">
         {Object.entries(NOMES).map(([f, nome]) => (
           <label key={f} className="flex items-center gap-1.5">
-            <input type="checkbox" name="fontes" value={f} defaultChecked={v.fontes ? v.fontes.includes(f) : true} />
+            <input type="checkbox" name="fontes" value={f} defaultChecked={v.fontes ? v.fontes.includes(f) : !BLOQUEADOS.includes(f)} />
             {nome}
           </label>
         ))}

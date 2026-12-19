@@ -5,10 +5,10 @@ aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
 
 | Site | Situação |
 |------|----------|
-| OLX | ✅ funciona rodando no seu PC (bloqueia servidores na nuvem); filtra por estado, então com cidades olhamos as 6 páginas mais recentes |
+| OLX | ⚠️ bloqueia navegador automatizado (HTTP 403), inclusive no PC; o leitor fica no código caso isso mude |
 | Mobiauto | ✅ busca por cidade (já inclui as vizinhas) |
 | Chaves na Mão | ✅ busca por cidade |
-| Classificados Maringa.com | ✅ regional (só em buscas no PR) |
+| Classificados Maringa.com | ⚠️ regional (PR), mas bloqueia navegador automatizado (HTTP 403) |
 | Webmotors | ❌ bloqueia navegador automatizado (PerimeterX) |
 | iCarros | ❌ não tem mais classificados, só catálogo |
 | Facebook Marketplace | ❌ exige login |
@@ -75,7 +75,7 @@ A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publ
   "precoMin": 30000, "precoMax": 70000,
   "kmMax": 80000,
   "palavras": ["automático"],           // todas precisam aparecer no título
-  "fontes": ["olx", "mobiauto", "chavesnamao", "maringacom"],
+  "fontes": ["mobiauto", "chavesnamao"],
   "ativa": true,
   "intervaloMin": 60                   // verificar a cada 60 minutos
 }
@@ -98,11 +98,11 @@ mostra quantos anúncios cada busca já juntou.
 
 Para ver o navegador trabalhando, coloque `HEADLESS=false` no `.env`.
 
-### Se um site responder HTTP 403
+### Sites que bloqueiam coleta automática
 
-Alguns sites (OLX e Maringa.com usam Cloudflare) recusam o navegador automatizado em modo
-escondido. Por padrão a coleta usa o Google Chrome instalado (`NAVEGADOR=chrome`). Se ainda
-assim der 403, use `HEADLESS=false`: a janela do Chrome abre e fecha sozinha durante a coleta.
+OLX e Classificados Maringa.com respondem HTTP 403 para navegador automatizado (proteção
+antirrobô). O projeto não tenta contornar isso: deixe esses sites desmarcados na busca e use os
+alertas do próprio site (na OLX, "Salvar busca" com notificação).
 
 ## Adicionar um site
 
