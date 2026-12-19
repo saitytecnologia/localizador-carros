@@ -3,7 +3,12 @@ import { config } from './config.js';
 
 /** Abre um Chromium com cara de navegador comum (pt-BR, horário de SP). */
 export async function abrirNavegador(): Promise<{ browser: Browser; contexto: BrowserContext }> {
-  const browser = await chromium.launch({ headless: config.headless });
+  const canal = config.canalNavegador === 'chromium' ? undefined : config.canalNavegador;
+  const browser = await chromium.launch({ headless: config.headless, channel: canal }).catch((e) => {
+    if (!canal) throw e;
+    console.warn(`Não achei o navegador "${canal}"; usando o Chromium do Playwright.`);
+    return chromium.launch({ headless: config.headless });
+  });
   const contexto = await browser.newContext({
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',

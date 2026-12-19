@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { atendeBusca } from '../src/filtros.js';
+import { atendeBusca, estaNaHora } from '../src/filtros.js';
 import { chavesnamao, parseItensChaves } from '../src/sources/chavesnamao.js';
 import { parseCardsMaringaCom, maringacom } from '../src/sources/maringacom.js';
 import { mobiauto, parsePaginaMobiauto } from '../src/sources/mobiauto.js';
@@ -145,4 +145,15 @@ test('maringa.com: só vale para buscas no Paraná', () => {
   assert.equal(maringacom.aplicavel?.(busca), false);
   assert.equal(maringacom.aplicavel?.(BuscaSchema.parse({ ...busca, estado: 'PR' })), true);
   assert.match(maringacom.url(busca, busca.veiculos[0], 2), /text=Onix&tipo=Carro&page=2$/);
+});
+
+test('intervalo: só coleta a busca quando passa o tempo dela', () => {
+  const agora = new Date('2026-12-19T12:00:00Z');
+  const ha = (min: number) => new Date(agora.getTime() - min * 60000);
+  assert.equal(estaNaHora({ ultimaColetaEm: null }, agora), true);
+  assert.equal(estaNaHora({ intervaloMin: 60, ultimaColetaEm: ha(30) }, agora), false);
+  assert.equal(estaNaHora({ intervaloMin: 60, ultimaColetaEm: ha(58) }, agora), true); // folga de 3 min
+  assert.equal(estaNaHora({ intervaloMin: 15, ultimaColetaEm: ha(15) }, agora), true);
+  assert.equal(estaNaHora({ ultimaColetaEm: ha(45) }, agora), false); // padrão 60
+  assert.equal(busca.intervaloMin, 60);
 });

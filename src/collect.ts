@@ -1,7 +1,7 @@
 import type { Db } from 'mongodb';
 import { config } from './config.js';
 import { colecoes, conectar, desconectar, salvarAnuncio, type BuscaSalva } from './db.js';
-import { atendeBusca } from './filtros.js';
+import { atendeBusca, estaNaHora } from './filtros.js';
 import { abrirNavegador } from './navegador.js';
 import { enviarAlertasPendentes } from './notificar.js';
 import { coletores } from './sources/index.js';
@@ -84,9 +84,17 @@ async function coletarBusca(db: Db, busca: BuscaSalva, contexto: Awaited<ReturnT
 
 async function main() {
   const db = await conectar();
-  const lista = await colecoes(db).buscas.find({ ativa: true }).toArray();
+  const ativas = await colecoes(db).buscas.find({ ativa: true }).toArray();
+  if (!ativas.length) {
+    log('Nenhuma busca ativa. Cadastre uma na tela (npm run web) ou em buscas.json + npm run buscas:importar');
+    return;
+  }
+  // "npm run coletar -- --todas" ignora o intervalo de cada busca.
+  const todas = process.argv.includes('--todas');
+  const lista = todas ? ativas : ativas.filter((b) => estaNaHora(b));
   if (!lista.length) {
-    log('Nenhuma busca ativa. Crie buscas.json (veja buscas.example.json) e rode: npm run buscas:importar');
+    log('Nenhuma busca na hora de verificar (use --todas para forçar).');
+    await enviarAlertasPendentes(db);
     return;
   }
   const { browser, contexto } = await abrirNavegador();

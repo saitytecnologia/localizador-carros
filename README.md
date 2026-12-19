@@ -19,7 +19,8 @@ aparece **anúncio novo** ou quando **o preço de um anúncio cai**.
 2. `npm run coletar` abre um Chromium escondido, passa pelas primeiras páginas de cada site
    (mais recentes primeiro), filtra os anúncios e salva no MongoDB com histórico de preço.
 3. Anúncios novos e baixas de preço viram alertas e vão num único e-mail.
-4. O Agendador de Tarefas do Windows roda isso de hora em hora.
+4. O Agendador de Tarefas do Windows roda a coleta a cada 15 minutos, e cada busca só é verificada
+   quando passa o intervalo dela ("verificar a cada", configurável na tela; padrão 60 min).
 
 A primeira coleta de cada busca só grava o que já existe (sem e-mail), para não chegar uma
 enxurrada de alertas. Daí em diante você só recebe o que for novidade.
@@ -75,7 +76,8 @@ A tela usa o mesmo `.env` da raiz. Se o banco for o MongoDB Atlas, dá para publ
   "kmMax": 80000,
   "palavras": ["automático"],           // todas precisam aparecer no título
   "fontes": ["olx", "mobiauto", "chavesnamao", "maringacom"],
-  "ativa": true
+  "ativa": true,
+  "intervaloMin": 60                   // verificar a cada 60 minutos
 }
 ```
 
@@ -86,7 +88,8 @@ mostra quantos anúncios cada busca já juntou.
 
 | Comando | O que faz |
 |---------|-----------|
-| `npm run coletar` | roda uma coleta e envia os alertas pendentes |
+| `npm run coletar` | coleta as buscas que estão na hora e envia os alertas pendentes |
+| `npm run coletar -- --todas` | coleta todas as buscas ativas agora, ignorando o intervalo |
 | `npm run buscas:importar [arquivo]` | grava/atualiza as buscas no banco |
 | `npm run buscas:listar` | lista as buscas e a última coleta |
 | `npm run email:teste` | manda um e-mail de teste |
@@ -94,6 +97,12 @@ mostra quantos anúncios cada busca já juntou.
 | `npm test` | testes (leitores dos sites, filtros, banco e e-mail) |
 
 Para ver o navegador trabalhando, coloque `HEADLESS=false` no `.env`.
+
+### Se um site responder HTTP 403
+
+Alguns sites (OLX e Maringa.com usam Cloudflare) recusam o navegador automatizado em modo
+escondido. Por padrão a coleta usa o Google Chrome instalado (`NAVEGADOR=chrome`). Se ainda
+assim der 403, use `HEADLESS=false`: a janela do Chrome abre e fecha sozinha durante a coleta.
 
 ## Adicionar um site
 

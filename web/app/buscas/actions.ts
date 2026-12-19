@@ -29,6 +29,7 @@ const Schema = z.object({
   palavras: z.array(z.string()),
   fontes: z.array(z.enum(['olx', 'mobiauto', 'chavesnamao', 'maringacom'])).min(1, 'Escolha pelo menos um site'),
   ativa: z.boolean(),
+  intervaloMin: z.number().int().min(5, 'O intervalo mínimo é 5 minutos'),
 });
 
 export async function salvarBusca(_: unknown, form: FormData) {
@@ -56,6 +57,7 @@ export async function salvarBusca(_: unknown, form: FormData) {
     palavras: lista(form.get('palavras')),
     fontes: form.getAll('fontes').map(String),
     ativa: form.get('ativa') === 'on',
+    intervaloMin: numero(form.get('intervaloMin')) ?? 60,
   };
   const r = Schema.safeParse(dados);
   if (!r.success) return { erro: r.error.issues.map((i) => i.message).join('. ') };

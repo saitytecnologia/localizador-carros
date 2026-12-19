@@ -21,6 +21,8 @@ export const BuscaSchema = z.object({
   palavras: z.array(z.string()).default([]),
   fontes: z.array(z.enum(FONTES)).default([...FONTES]),
   ativa: z.boolean().default(true),
+  /** De quantos em quantos minutos esta busca deve ser verificada. */
+  intervaloMin: z.number().int().min(5).default(60),
 });
 export type Busca = z.infer<typeof BuscaSchema>;
 

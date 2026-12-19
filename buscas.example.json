@@ -14,6 +14,7 @@
     "kmMax": 90000,
     "palavras": [],
     "fontes": ["olx", "mobiauto", "chavesnamao", "maringacom"],
-    "ativa": true
+    "ativa": true,
+    "intervaloMin": 60
   }
 ]

@@ -22,6 +22,7 @@ export interface ValoresBusca {
   palavras?: string[];
   fontes?: string[];
   ativa?: boolean;
+  intervaloMin?: number;
 }
 
 export function FormBusca({ valores }: { valores?: ValoresBusca }) {
@@ -87,6 +88,14 @@ export function FormBusca({ valores }: { valores?: ValoresBusca }) {
       <div className="col-span-2">
         <label className="rotulo">Palavras obrigatórias no título</label>
         <input name="palavras" defaultValue={v.palavras?.join(', ')} placeholder="automático, LTZ" className="campo" />
+      </div>
+      <div>
+        <label className="rotulo">Verificar a cada</label>
+        <select name="intervaloMin" defaultValue={String(v.intervaloMin ?? 60)} className="campo">
+          {[15, 30, 60, 120, 180, 360, 720, 1440].map((m) => (
+            <option key={m} value={m}>{m < 60 ? `${m} min` : m === 1440 ? '1 dia' : `${m / 60} h`}</option>
+          ))}
+        </select>
       </div>
       <fieldset className="col-span-2 flex flex-wrap items-center gap-4 text-sm">
         {Object.entries(NOMES).map(([f, nome]) => (

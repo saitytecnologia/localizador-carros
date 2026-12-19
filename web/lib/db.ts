@@ -19,6 +19,7 @@ export interface Busca {
   palavras: string[];
   fontes: Fonte[];
   ativa: boolean;
+  intervaloMin?: number;
   ultimaColetaEm?: Date | null;
 }
 

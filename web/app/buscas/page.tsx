@@ -36,6 +36,7 @@ export default async function Buscas({ searchParams }: { searchParams: Promise<{
                     b.kmMax && `até ${b.kmMax.toLocaleString('pt-BR')} km`,
                     b.palavras.length > 0 && `com "${b.palavras.join('", "')}"`,
                     b.fontes.map((f) => NOMES_FONTES[f] ?? f).join(' + '),
+                    `a cada ${(b.intervaloMin ?? 60) < 60 ? `${b.intervaloMin} min` : `${(b.intervaloMin ?? 60) / 60} h`}`,
                   ]
                     .filter(Boolean)
                     .join(' · ')}

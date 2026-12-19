@@ -6,6 +6,8 @@ export const config = {
   mongoUri: process.env.MONGODB_URI ?? 'mongodb://127.0.0.1:27017',
   mongoDb: process.env.MONGODB_DB ?? 'localizador_carros',
   headless: process.env.HEADLESS !== 'false',
+  /** 'chrome' usa o Google Chrome instalado no PC (alguns sites recusam o Chromium do Playwright). */
+  canalNavegador: process.env.NAVEGADOR ?? 'chrome',
   maxPaginas: num(process.env.MAX_PAGINAS_POR_BUSCA, 3),
   pausaMs: num(process.env.PAUSA_ENTRE_PAGINAS_MS, 4000),
   smtp: {

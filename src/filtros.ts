@@ -1,6 +1,16 @@
 import type { Anuncio, Busca } from './types.js';
 import { normalizar, slug } from './util.js';
 
+/**
+ * A tarefa agendada roda a cada poucos minutos; cada busca só é coletada quando já passou o
+ * intervalo dela. A folga de 3 minutos evita pular uma rodada por causa de segundos de atraso.
+ */
+export function estaNaHora(b: { intervaloMin?: number; ultimaColetaEm?: Date | null }, agora = new Date()): boolean {
+  if (!b.ultimaColetaEm) return true;
+  const passou = (agora.getTime() - new Date(b.ultimaColetaEm).getTime()) / 60000;
+  return passou >= (b.intervaloMin ?? 60) - 3;
+}
+
 /** Verifica se o anúncio atende aos filtros da busca (os sites nem sempre filtram tudo na URL). */
 export function atendeBusca(a: Anuncio, b: Busca): boolean {
   const titulo = normalizar(`${a.titulo} ${a.marca ?? ''} ${a.modelo ?? ''}`);
